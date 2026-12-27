@@ -1,6 +1,6 @@
 /**
- * Seeds your Sanity dataset with the dummy content from lib/fallback-data.ts.
- * Uploads images (from Unsplash) and public/resume-sample.pdf.
+ * Seeds your Sanity dataset with the default content from lib/fallback-data.ts.
+ * Uploads images (from Unsplash) and public/hari-prasath-resume.pdf.
  *
  *   npm run seed
  *
@@ -79,8 +79,8 @@ async function main() {
   // Resume PDF
   const pdf = await client.assets.upload(
     "file",
-    readFileSync(resolve(process.cwd(), "public/resume-sample.pdf")),
-    { filename: "resume.pdf", contentType: "application/pdf" },
+    readFileSync(resolve(process.cwd(), "public/hari-prasath-resume.pdf")),
+    { filename: "hari-prasath-resume.pdf", contentType: "application/pdf" },
   );
   console.log("  ↑ resume.pdf");
 
@@ -141,7 +141,7 @@ async function main() {
   }
 
   for (const e of fallbackExperiences) {
-    const { companyLogo, endDate, metrics, projects, ...rest } = e;
+    const { companyLogo, endDate, employmentType, location, metrics, projects, ...rest } = e;
     tx.createOrReplace({
       ...rest,
       _type: "experience",
@@ -154,12 +154,15 @@ async function main() {
         })),
       ),
       ...(endDate ? { endDate } : {}),
+      ...(employmentType ? { employmentType } : {}),
+      ...(location ? { location } : {}),
       companyLogo: await uploadImage(companyLogo),
     });
   }
 
   for (const p of fallbackProjects) {
-    const { slug, coverImage, gallery, liveUrl, githubUrl, tagline, icon, ...rest } = p;
+    const { slug, coverImage, gallery, liveUrl, githubUrl, tagline, icon, publishedAt, ...rest } =
+      p;
     const galleryImages = (await Promise.all(gallery.map(uploadImage))).filter(Boolean);
     tx.createOrReplace({
       ...rest,
@@ -171,6 +174,7 @@ async function main() {
       ...(githubUrl ? { githubUrl } : {}),
       ...(tagline ? { tagline } : {}),
       ...(icon ? { icon } : {}),
+      ...(publishedAt ? { publishedAt } : {}),
     });
   }
 

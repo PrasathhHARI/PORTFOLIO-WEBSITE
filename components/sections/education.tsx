@@ -77,7 +77,7 @@ export function Education({
                   <div className="min-w-0 flex-1">
                     <p className="font-semibold">{c.name}</p>
                     <p className="text-muted text-sm">
-                      {c.issuer} · {formatDate(c.date)}
+                      {c.issuer} · {formatDate(c.date, { year: "numeric" })}
                     </p>
                   </div>
                   {c.credentialUrl ? (

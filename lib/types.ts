@@ -138,7 +138,7 @@ export interface Profile {
   timezone: string;
   email: string;
   phone: string | null;
-  /** GROQ: resumeFile.asset->url — falls back to /resume-sample.pdf */
+  /** GROQ: resumeFile.asset->url — falls back to /hari-prasath-resume.pdf */
   resumeUrl: string | null;
   socialLinks: SocialLink[];
   /** Count-up numbers in the About section. */
@@ -236,7 +236,7 @@ export interface Project {
   results: string;
   body: RichText;
   order: number;
-  publishedAt: string;
+  publishedAt: string | null;
 }
 
 export interface Service {

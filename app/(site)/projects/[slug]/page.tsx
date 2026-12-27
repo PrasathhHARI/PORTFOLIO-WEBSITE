@@ -57,7 +57,10 @@ export default async function ProjectPage({ params }: Params) {
         </Link>
         <Reveal>
           <p className="label mb-4">
-            {project.category} · {formatDate(project.publishedAt, { year: "numeric" })}
+            {project.category}
+            {project.publishedAt
+              ? ` · ${formatDate(project.publishedAt, { year: "numeric" })}`
+              : null}
           </p>
           <h1 className="text-hero max-w-5xl">{project.title}</h1>
           <p className="text-muted mt-6 max-w-2xl text-lg md:text-xl">{project.shortDescription}</p>

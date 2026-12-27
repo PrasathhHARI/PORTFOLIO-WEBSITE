@@ -22,7 +22,7 @@ export function FeaturedProjects({ projects }: { projects: Project[] }) {
             index="04"
             icon="folder"
             eyebrow="Selected work"
-            title="Products built for real users."
+            title="Projects I've built."
           />
           <Button asChild variant="outline" className="mb-12 self-start md:mb-16 md:self-auto">
             <Link href="/projects">

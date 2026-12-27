@@ -13,7 +13,7 @@ export function Skills({ skills }: { skills: Skill[] }) {
     { value: skills.length, label: "Technologies" },
     { value: categories, label: "Disciplines" },
     { value: skills.filter((s) => s.level >= 5).length, label: "Expert level" },
-  ];
+  ].filter((s) => s.value > 0);
 
   return (
     <section id="skills" aria-labelledby="skills-title" className="section relative">

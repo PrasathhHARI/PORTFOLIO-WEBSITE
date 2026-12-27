@@ -52,7 +52,7 @@ export function Experience({ experiences }: { experiences: ExperienceItem[] }) {
                   <Reveal className="container-page mb-2 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
                     <div>
                       <p className="label text-accent mb-4">
-                        {exp.isCurrent ? "Currently at" : exp.employmentType}
+                        {exp.isCurrent ? "Currently at" : exp.employmentType || "Previously at"}
                       </p>
                       <div className="flex items-start gap-4 md:gap-5">
                         {exp.companyLogo ? (
@@ -81,9 +81,11 @@ export function Experience({ experiences }: { experiences: ExperienceItem[] }) {
                         <span className="text-foreground">{exp.role}</span> ·{" "}
                         {formatRange(exp.startDate, exp.endDate, exp.isCurrent)}
                       </p>
-                      <p className="text-muted mt-2 flex items-center gap-2 font-mono text-xs">
-                        <MapPin className="size-3.5" aria-hidden="true" /> {exp.location}
-                      </p>
+                      {exp.location ? (
+                        <p className="text-muted mt-2 flex items-center gap-2 font-mono text-xs">
+                          <MapPin className="size-3.5" aria-hidden="true" /> {exp.location}
+                        </p>
+                      ) : null}
                     </div>
 
                     {exp.metrics.length ? (

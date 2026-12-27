@@ -16,7 +16,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. You'll see the site filled with dummy content for "Alex Morgan".
+Open http://localhost:3000. You'll see the site filled with Hari Prasath's default content.
 
 > Until you connect Sanity, all content comes from `lib/fallback-data.ts`.
 
@@ -62,7 +62,7 @@ Useful scripts:
 npm run seed
 ```
 
-This uploads every dummy item, its images and a sample resume PDF to Sanity. Then you can edit real documents instead of starting from blank ones. You can run it again safely: it overwrites the same documents.
+This uploads every dummy item, its images and the resume PDF to Sanity. Then you can edit real documents instead of starting from blank ones. You can run it again safely: it overwrites the same documents.
 
 ## 4. Edit content in /studio
 

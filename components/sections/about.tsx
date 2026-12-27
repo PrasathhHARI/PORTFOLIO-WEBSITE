@@ -6,6 +6,7 @@ import { RichText } from "@/components/ui/rich-text";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { SkillLogo } from "@/components/ui/skill-logo";
 import type { Profile, Skill } from "@/lib/types";
+import { cn } from "@/lib/utils";
 import { JourneyTimeline } from "./journey-timeline";
 
 export function About({ profile, skills }: { profile: Profile; skills: Skill[] }) {
@@ -21,7 +22,12 @@ export function About({ profile, skills }: { profile: Profile; skills: Skill[] }
           title="Design-minded engineer."
         />
 
-        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        <div
+          className={cn(
+            "grid gap-10 lg:gap-16",
+            profile.profileImage && "lg:grid-cols-[0.9fr_1.1fr]",
+          )}
+        >
           {/* Portrait */}
           {profile.profileImage ? (
             <Reveal className="relative">
